@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>هامورنا | حملة طلابية لحماية أسماك الهامور في الإمارات</title>
+  <meta name="description" content="حملة طلابية منظمة: لماذا الهامور مهم للإمارات، السياسات، المبادرات، التعهّد، والفعاليات." />
+  <style>
+    /* =========================
+       نظام تصميم مُنظّم (Tokens)
+       ========================= */
+    :root{
+      /* ألوان */
+      --bg:#0b1320;
+      --surface:#0f1a2b;
+      --panel:#0c1624;
+      --brand:#12c9bb;
+      --brand-2:#7be0d9;
+      --accent:#ff995a;
+      --text:#eaf3fa;
+      --muted:#a9bed0;
+      --border:rgba(255,255,255,.12);
+      --glass:rgba(255,255,255,.06);
+
+      /* طباعة ومسافات */
+      --radius-lg:18px;
+      --radius:12px;
+      --shadow:0 6px 20px rgba(0,0,0,.28);
+      --maxw:1120px;
+      --gap:1.2rem;
+      --space-1:.35rem;
+      --space-2:.6rem;
+      --space-3:.9rem;
+      --space-4:1.2rem;
+      --space-5:1.6rem;
+      --space-6:2.2rem;
+
+      /* حجم الخط */
+      --fs-1:.9rem;   /* صغير */
+      --fs-2:1rem;    /* أساسي */
+      --fs-3:1.15rem; /* فرعي */
+      --fs-4:1.35rem; /* عنوان فرعي */
+      --fs-5:1.7rem;  /* عنوان قسم */
+      --fs-6:clamp(1.9rem,3.6vw,3rem); /* بطل */
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:var(--bg); color:var(--text); line-height:1.9;
+      font-family: system-ui,-apple-system,"Segoe UI",Roboto,Arial,"Noto Sans Arabic",sans-serif;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      scroll-behavior:smooth; text-rendering:optimizeLegibility;
+    }
+    .container{width:100%; max-width:var(--maxw); margin:0 auto; padding:0 var(--space-4)}
+
+    /* ==========
+       عناصر عامة
+       ========== */
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:.4rem;
+      padding:.75rem 1rem; border-radius:999px; border:1px solid transparent;
+      font-weight:800; cursor:pointer; text-decoration:none; transition:transform .15s ease, filter .15s ease;
+    }
+    .btn--primary{ background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#05171b }
+    .btn--ghost{ background:transparent; color:#fff; border-color:var(--border) }
+    .btn:hover{ transform:translateY(-1px) }
+
+    .section{ padding:var(--space-6) 0; }
+    .section__head{ margin-bottom:var(--space-3) }
+    .eyebrow{ display:inline-block; font-weight:800; font-size:var(--fs-1); color:#cfe3f4; background:var(--glass); border:1px solid var(--border); border-radius:8px; padding:.2rem .55rem }
+    .section__title{ font-size:var(--fs-5); margin:.4rem 0 var(--space-2) }
+    .section__desc{ color:var(--muted); font-size:var(--fs-3); margin:0 }
+
+    .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:var(--space-4) }
+    .grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-4) }
+    .panel{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:var(--space-4); box-shadow:var(--shadow) }
+
+    .list{ padding-inline-start:1.1rem }
+    .list li{ margin:.35rem 0; color:var(--muted) }
+
+    .chip{ display:inline-block; padding:.25rem .6rem; border-radius:999px; background:var(--glass); border:1px solid var(--border); color:#e7f6f4; font-weight:700; font-size:.9rem }
+    .chips{ display:flex; gap:.5rem; flex-wrap:wrap }
+
+    /* =========
+       شريط علوي
+       ========= */
+    .topbar{ background:var(--glass); border-bottom:1px solid var(--border) }
+    .topbar__in{ display:flex; align-items:center; justify-content:space-between; gap:var(--space-2); padding:.45rem 0 }
+
+    /* ========
+       الترويسة
+       ======== */
+    .nav{ position:sticky; top:0; z-index:20; background:#0d1828cc; border-bottom:1px solid var(--border); backdrop-filter:saturate(110%) }
+    .nav__in{ display:flex; align-items:center; justify-content:space-between; gap:var(--space-3); padding:.9rem 0 }
+    .brand{ display:flex; align-items:center; gap:.55rem; text-decoration:none; color:#fff }
+    .brand__logo{ font-size:1.3rem }
+    .brand__text{ font-weight:900; letter-spacing:.2px }
+    .nav__links{ display:flex; gap:.3rem }
+    .nav__links a{ color:var(--muted); text-decoration:none; padding:.45rem .7rem; border-radius:10px; font-weight:700; font-size:.98rem }
+    .nav__links a:is(:hover,.active){ color:#fff; background:var(--glass) }
+    .nav__menu{ display:none; background:none; border:0; cursor:pointer }
+    .nav__menu span{ display:block; width:26px; height:2px; background:#fff; border-radius:2px; margin:5px 0 }
+
+    .mobile{ display:none; flex-direction:column; gap:.4rem; padding:.8rem var(--space-4); background:var(--panel); border-bottom:1px solid var(--border) }
+    .mobile a{ color:#fff; text-decoration:none; padding:.6rem; border-radius:10px }
+    .mobile a:hover{ background:var(--glass) }
+
+    /* =====
+       البطل
+       ===== */
+    .hero{ display:grid; grid-template-columns:1.15fr .85fr; gap:var(--space-4); align-items:center; }
+    .hero__title{ font-size:var(--fs-6); margin:.2rem 0 .5rem; line-height:1.2 }
+    .hero__lead{ color:var(--muted); font-size:var(--fs-3); margin:.2rem 0 var(--space-3) }
+    .hero__img{ width:100%; height:380px; object-fit:cover; border-radius:22px; border:1px solid var(--border); box-shadow:var(--shadow) }
+    .stats{ display:flex; gap:.8rem; flex-wrap:wrap }
+    .stat{ background:var(--glass); border:1px solid var(--border); border-radius:14px; padding:.7rem .9rem; min-width:140px }
+    .stat__num{ font-size:1.5rem; font-weight:900 }
+    .stat__label{ color:var(--muted); font-size:.94rem }
+    .toc{ background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:var(--space-3) }
+    .toc h3{ margin:.2rem 0 .4rem; font-size:var(--fs-4) }
+    .toc a{ display:block; color:#cfe3f4; text-decoration:none; padding:.25rem 0; font-weight:700; font-size:var(--fs-2) }
+    .toc a:hover{ color:#fff }
+
+    /* =======
+       البطاقات
+       ======= */
+    .cards .card{ background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--border); border-radius:18px; padding:var(--space-4);
+      transition:transform .2s ease, box-shadow .2s ease }
+    .cards .card:hover{ transform:translateY(-3px); box-shadow:0 12px 30px rgba(0,0,0,.32) }
+    .card__icon{ font-size:1.45rem; margin-bottom:.35rem }
+    .card h3{ margin:.2rem 0 .35rem }
+    .card p{ color:var(--muted) }
+
+    /* ======
+       أحداث
+       ====== */
+    .events{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-4) }
+    .event{ position:relative; background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:var(--space-4) }
+    .event__date{ position:absolute; top:12px; left:12px; background:#07131e; border:1px solid var(--border); border-radius:12px; padding:.2rem .5rem; color:var(--muted); font-weight:800 }
+    .event__date span{ color:#fff }
+
+    /* ======
+       شركاء
+       ====== */
+    .logos{ display:grid; grid-template-columns:repeat(5,1fr); gap:var(--space-3); align-items:center }
+    .logo{ height:44px; border-radius:12px; background:var(--glass); border:1px solid var(--border);
+      display:flex; align-items:center; justify-content:center; font-weight:800; color:#cfe8e6 }
+
+    /* =====
+       أسئلة
+       ===== */
+    details{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:var(--space-3) }
+    details + details{ margin-top:.6rem }
+    summary{ cursor:pointer; font-weight:900 }
+    details p{ color:var(--muted); margin:.5rem 0 0 }
+
+    /* ======
+       تذييل
+       ====== */
+    .footer{ margin-top:var(--space-4); padding:var(--space-5) 0; border-top:1px solid var(--border); background:#07131e }
+    .footer__grid{ display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:var(--space-4) }
+    .newsletter__row{ display:flex; gap:.5rem }
+    .newsletter input{ flex:1; background:#09131e; color:#fff; border:1px solid var(--border); border-radius:12px; padding:.6rem .8rem }
+
+    /* أداء: عرض الأقسام عند الاقتراب */
+    .section, .cards, .events, .footer{ content-visibility:auto; contain-intrinsic-size:800px }
+
+    /* =======
+       تجاوبية
+       ======= */
+    @media (max-width:1020px){
+      .hero{ grid-template-columns:1fr }
+      .grid-2{ grid-template-columns:1fr }
+      .logos{ grid-template-columns:repeat(3,1fr) }
+    }
+    @media (max-width:900px){
+      .nav__links{ display:none }
+      .nav__menu{ display:block }
+      .grid-3, .events{ grid-template-columns:1fr 1fr }
+      .footer__grid{ grid-template-columns:1fr }
+    }
+    @media (max-width:560px){
+      .grid-3, .events{ grid-template-columns:1fr }
+      .hero__img{ height:260px }
+      .logo{ height:38px }
+    }
+
+    /* زر أعلى الصفحة */
+    .to-top{ position:fixed; bottom:18px; right:18px; z-index:30; display:none }
+    .to-top.show{ display:inline-flex }
+
+
+    /* =====================
+   شات بوت - Glassmorphism
+   ===================== */
+#chatbot-btn{
+  position:fixed; bottom:25px; left:25px;
+  width:62px; height:62px; border-radius:50%;
+  border:none; cursor:pointer;
+  background:var(--brand); font-size:28px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.45);
+  z-index:9999;
+}
+#chatbot-window{
+  position:fixed; bottom:95px; left:20px;
+  width:340px; max-height:450px;
+  background:rgba(255,255,255,0.07);
+  backdrop-filter:blur(14px) saturate(180%);
+  -webkit-backdrop-filter:blur(14px) saturate(180%);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:20px; display:none;
+  flex-direction:column; overflow:hidden;
+  box-shadow:0 10px 40px rgba(0,0,0,0.45);
+  z-index:9999;
+}
+#chatbot-header{
+  padding:1rem; background:rgba(18,201,187,0.35);
+  color:#fff; font-weight:900; font-size:1.1rem;
+}
+#chatbot-messages{ padding:.9rem; overflow-y:auto; flex:1; }
+.chat-msg{ margin-bottom:.7rem; font-size:.92rem; line-height:1.6; }
+.chat-msg.user{ text-align:right; color:var(--brand-2); }
+.chat-msg.bot{ text-align:left; color:var(--muted); }
+
+/* الأسئلة الجاهزة */
+#chatbot-quick{
+  padding:.6rem; display:flex; gap:.4rem; flex-wrap:wrap;
+}
+.quick-btn{
+  background:rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.15);
+  padding:.35rem .7rem; font-size:.82rem;
+  color:#fff; border-radius:10px; cursor:pointer;
+}
+.quick-btn:hover{ background:rgba(255,255,255,0.25); }
+
+#chatbot-input-area{
+  padding:.6rem; border-top:1px solid var(--border);
+  display:flex;
+}
+#chatbot-input{
+  flex:1; padding:.7rem; background:#09131e;
+  color:#fff; border:1px solid var(--border);
+  border-radius:10px;
+}
+#chatbot-send{
+  margin-left:.5rem; padding:.7rem 1rem;
+  background:var(--brand); border:none;
+  border-radius:10px; cursor:pointer;
+}
+
+  </style>
+</head>
+<body>
+  <!-- شريط علوي -->
+  <div class="topbar">
+    <div class="container topbar__in">
+      <span class="chip">حملة طلابية منظمة</span>
+      <a class="btn btn--primary" href="#pledge" style="padding:.5rem .9rem">وقّع التعهّد</a>
+    </div>
+  </div>
+
+  <!-- ترويسة وملاحة -->
+  <header class="nav" aria-label="التنقل الرئيسي">
+    <div class="container nav__in">
+      <a href="#" class="brand"><span class="brand__logo"></span><span class="brand__text">هامورنا</span></a>
+      <nav class="nav__links" id="mainNav">
+        <a href="#overview" class="active">نظرة عامة</a>
+        <a href="#uae-why">لماذا الإمارات</a>
+        <a href="#policy">السياسات</a>
+        <a href="#initiatives">المبادرات</a>
+        <a href="#pledge">التعهّد</a>
+        <a href="#events">الفعاليات</a>
+        <a href="#faq">الأسئلة</a>
+        <a href="#contact">تواصل</a>
+      </nav>
+      <button class="nav__menu" id="menuBtn" aria-label="قائمة"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mobile" id="mobileMenu" hidden>
+      <a href="#overview" class="active">نظرة عامة</a>
+      <a href="#uae-why">لماذا الإمارات</a>
+      <a href="#policy">السياسات</a>
+      <a href="#initiatives">المبادرات</a>
+      <a href="#pledge">التعهّد</a>
+      <a href="#events">الفعاليات</a>
+      <a href="#faq">الأسئلة</a>
+      <a href="#contact">تواصل</a>
+    </div>
+  </header>
+
+  <!-- نظرة عامة + جدول محتويات -->
+  <main id="overview" class="section">
+    <div class="container hero">
+      <div>
+        <span class="eyebrow">نظرة عامة</span>
+        <h1 class="hero__title">لا تخلو بحار الإمارات من الهامور</h1>
+        <p class="hero__lead">
+          حملة «هامورنا» إطار مُنظّم يقود التغيير: نُثقف المجتمع، نُسهّل التزام المطاعم والأسواق، وندعم الصيد المسؤول
+          حتى يبقى الهامور حاضرًا دون استنزاف للمخزون. هذه الصفحة مرتّبة لأقسام واضحة: لماذا الإمارات، السياسات،
+          المبادرات، التعهّد، الفعاليات، الشركاء، الأسئلة، والتواصل.
+        </p>
+        <div class="chips" aria-label="إمارات مستهدفة">
+          <span class="chip">أبوظبي</span><span class="chip">دبي</span><span class="chip">الشارقة</span>
+          <span class="chip">عجمان</span><span class="chip">أم القيوين</span><span class="chip">رأس الخيمة</span><span class="chip">الفجيرة</span>
+        </div>
+        <div class="stats" style="margin-top:var(--space-3)">
+          <div class="stat"><div class="stat__num" data-target="8000">0</div><div class="stat__label">هدف التعهّدات</div></div>
+          <div class="stat"><div class="stat__num" data-target="2135">0</div><div class="stat__label">وقعوا التعهّد</div></div>
+          <div class="stat"><div class="stat__num" data-target="26">0</div><div class="stat__label">شراكات محلية</div></div>
+        </div>
+      </div>
+
+      <!-- جدول محتويات منظم -->
+      <aside class="toc" aria-label="جدول المحتويات">
+        <h3>جدول المحتويات</h3>
+        <a href="#uae-why">لماذا الهامور في الإمارات؟</a>
+        <a href="#policy">السياسات والتشريعات</a>
+        <a href="#initiatives">المبادرات الوطنية</a>
+        <a href="#pledge">التعهّد</a>
+        <a href="#events">الفعاليات القادمة</a>
+        <a href="#partners">الشركاء</a>
+        <a href="#impact">قصص تأثير</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+        <a href="#contact">تواصل معنا</a>
+      </aside>
+    </div>
+    <div class="container" style="margin-top:var(--space-5)">
+      <img class="hero__img"
+        src="image.png"
+        sizes="(max-width:1020px) 100vw, 1000px"
+        alt="شعاب مرجانية وأسماك الهامور" loading="lazy" decoding="async" width="1000" height="380" />
+    </div>
+  </main>
+
+  <!-- 3 رسائل أساسية -->
+  <section class="section">
+    <div class="container grid-3 cards">
+      <article class="card"><div class="card__icon"></div><h3>ثروة وطنية</h3><p>الهامور جزء من هوية المطبخ البحري وفرص عمل للمجتمع الساحلي. الحفاظ عليه = تنوّع واستدامة.</p></article>
+    
+      <article class="card"><div class="card__icon"></div><h3>المطاعم تقود</h3><p>قوائم بديلة والتزام الموردين تغيّر السوق بسرعة وتدعم الصيد المسؤول.</p></article>
+    </div>
+  </section>
+
+  <!-- لماذا الإمارات -->
+  <section id="uae-why" class="section">
+    <div class="container panel">
+      <div class="section__head">
+        <span class="eyebrow">سياق محلي</span>
+        <h2 class="section__title">لماذا «الهامور» مهم للإمارات؟</h2>
+        <p class="section__desc">طلبٌ مرتفع على المأكولات البحرية مع سواحل غنيّة، وأنواع بطيئة النمو تتأثر سريعًا بالاستنزاف.</p>
+      </div>
+      <div class="grid-2">
+        <div>
+          <ul class="list">
+            <li>توازن بيئي يحمي الشعاب المرجانية والكائنات المصاحبة.</li>
+            <li>استدامة اقتصادية للصيادين والمورّدين وسلسلة الإمداد المحلية.</li>
+            <li>تجربة سياحية وغذائية أصيلة دون المساس بالمخزون الطبيعي.</li>
+          </ul>
+          <div class="chips" style="margin-top:var(--space-3)">
+            <span class="chip">تثقيف المجتمع</span><span class="chip">التزام المطاعم</span><span class="chip">شراكة الصيادين</span>
+          </div>
+        </div>
+        <div class="panel" style="background:var(--panel)">
+          <strong>نقاط تركيز الحملة:</strong>
+          <ul class="list">
+            <li>تثقيف المستهلك لاختيار بدائل مستدامة عند الحاجة.</li>
+            <li>حزمة التزام سهلة للمطاعم والأسواق (حجم أدنى/وسم بدائل).</li>
+            <li>ورش للصيادين عن مواسم المنع ومناطق التعافي.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- السياسات -->
+  <section id="policy" class="section">
+    <div class="container panel">
+      <div class="section__head">
+        <span class="eyebrow">إطار تنظيمي</span>
+        <h2 class="section__title">السياسات والتشريعات الداعمة</h2>
+        <p class="section__desc">نعزز الالتزام بالأحجام المعتمدة ومواسم الإغلاق عبر التوعية وأدلة تطبيق مبسّطة للقطاع.</p>
+      </div>
+      <div class="grid-3">
+        <div class="panel" style="background:var(--panel)">
+          <h3>حجم صيد أدنى</h3>
+          <p class="section__desc">احترام الحد الأدنى يمنع استهداف الصغار ويضمن تجدد المخزون.</p>
+        </div>
+        <div class="panel" style="background:var(--panel)">
+          <h3>مواسم إغلاق</h3>
+          <p class="section__desc">تجنّب الصيد خلال التكاثر يسمح بالتعافي الطبيعي للأنواع.</p>
+        </div>
+        <div class="panel" style="background:var(--panel)">
+          <h3>ترخيص ورقابة</h3>
+          <p class="section__desc">حلول بسيطة للصيادين للتراخيص والإبلاغ والشفافية في السوق.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- المبادرات -->
+  <section id="initiatives" class="section">
+    <div class="container panel">
+      <div class="section__head">
+        <span class="eyebrow">مسارات عمل</span>
+        <h2 class="section__title">المبادرات الوطنية</h2>
+        <p class="section__desc">مواد تعليمية، شارة المطاعم، حملات مجتمعية، ودعم الاستزراع السمكي المسؤول.</p>
+      </div>
+      <div class="grid-2">
+        <div>
+          <ul class="list">
+            <li><strong>التعليم:</strong> حقيبة دروس وأنشطة وقصص تفاعلية عن الهامور.</li>
+            <li><strong>المطاعم:</strong> «شارة قائمة مستدامة» لمن يلتزم بالبدائل والحجم الأدنى.</li>
+            <li><strong>المجتمع:</strong> أيام تنظيف الشواطئ وحملات #أنقذوا_الهامور.</li>
+            <li><strong>الصيادون:</strong> ورش سلامة ومواسم المنع ومناطق التعافي.</li>
+          </ul>
+        </div>
+        <div class="panel" style="background:var(--panel); text-align:center">
+          <button class="btn btn--primary" id="openVideo">   اختبر نفسك</button>
+          <p class="section__desc" style="margin-top:var(--space-2)">«اختيار اليوم يُنقذ غدًا»</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- التعهد -->
+  <section id="pledge" class="section">
+    <div class="container panel">
+      <div class="section__head">
+        <span class="eyebrow">التزام مجتمعي</span>
+        <h2 class="section__title">وقّع التعهّد</h2>
+        <p class="section__desc">«أتعهد باختيار بدائل مستدامة، ورفض شراء صغار الهامور، ودعم مبادرات الحماية».</p>
+      </div>
+      <form class="grid-2" id="pledgeForm" novalidate>
+        <div class="panel" style="background:var(--panel)">
+          <div class="list" style="padding:0">
+            <label>الاسم الكامل</label>
+            <input name="fullName" type="text" required placeholder="مثال: ناصر "
+              style="width:100%; background:#09131e; color:#fff; border:1px solid var(--border); border-radius:12px; padding:.7rem .8rem; margin:.4rem 0 var(--space-2)">
+            <label>البريد الإلكتروني</label>
+            <input name="email" type="email" required placeholder="name@example.com"
+              style="width:100%; background:#09131e; color:#fff; border:1px solid var(--border); border-radius:12px; padding:.7rem .8rem; margin:.4rem 0 var(--space-2)">
+            <label>المدينة</label>
+            <input name="city" type="text" placeholder="مثال: دبي"
+              style="width:100%; background:#09131e; color:#fff; border:1px solid var(--border); border-radius:12px; padding:.7rem .8rem; margin:.4rem 0 var(--space-2)">
+            <label>فئة المشاركة</label>
+            <select name="role" style="width:100%; background:#09131e; color:#fff; border:1px solid var(--border); border-radius:12px; padding:.7rem .8rem; margin:.4rem 0 var(--space-2)">
+              <option>طالب/ـة</option><option>ولي أمر</option><option>صياد</option><option>مطعم</option><option>معلّم/ـة</option><option>أخرى</option>
+            </select>
+            <label style="display:flex; align-items:center; gap:.5rem; margin-top:.4rem">
+              <input id="agree" type="checkbox" required> أوافق على سياسة الخصوصية
+            </label>
+            <div style="margin-top:var(--space-3)">
+              <button class="btn btn--primary" type="submit">إرسال التعهّد</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel" style="background:var(--panel)">
+          <strong>ماذا يحدث بعد الإرسال؟</strong>
+          <ul class="list">
+            <li>يصلك رقم تعهّد وشهادة رقمية.</li>
+            <li>تُنضم لقائمة المتطوعين للفعاليات.</li>
+            <li>نرسل لك دليلًا سريعًا للالتزام اليومي.</li>
+          </ul>
+          <p id="pledgeSuccess" hidden class="chip" style="display:inline-block; margin-top:var(--space-2)">
+            تم استلام تعهّدك! رقمك: <strong id="pledgeId"></strong>
+          </p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- فعاليات -->
+  <section id="events" class="section">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">تقويم</span>
+        <h2 class="section__title">الفعاليات القادمة</h2>
+      </div>
+
+      <div class="events">
+        <article class="event">
+          <div class="event__date"><span>15</span> ديسمبر</div>
+          <h3>تنظيف شاطئ جميرا</h3>
+          <p class="section__desc">حملة تنظيف بمشاركة مدارس وجامعات. نوفر القفازات والأكياس وتعليمات السلامة.</p>
+          <button class="btn btn--ghost js-register" data-event="تنظيف شاطئ جميرا" data-date="15 ديسمبر">تسجيل</button>
+        </article>
+        <article class="event">
+          <div class="event__date"><span>22</span> ديسمبر</div>
+          <h3>ورشة «الهامور في الفصل»</h3>
+          <p class="section__desc">أنشطة صفّية تفاعلية للطلبة مع حقيبة تجارب مبسطة وملصقات توعوية.</p>
+          <button class="btn btn--ghost js-register" data-event="ورشة «الهامور في الفصل»" data-date="22 ديسمبر">تسجيل</button>
+        </article>
+        <article class="event">
+          <div class="event__date"><span>05</span> يناير</div>
+          <h3>يوم المطاعم المستدامة</h3>
+          <p class="section__desc">قوائم بديلة وتوقيع «شارة القائمة المستدامة» للمطاعم المشاركة.</p>
+          <button class="btn btn--ghost js-register" data-event="يوم المطاعم المستدامة" data-date="05 يناير">تسجيل</button>
+        </article>
+      </div>
+    </div>
+
+    <!-- نافذة التسجيل (داخل نفس القسم) -->
+    <dialog id="eventRegisterDialog" style="border:1px solid var(--border); border-radius:16px; padding:1rem; background:#0f1a2b; color:#fff; width:min(560px,92vw)">
+      <form method="dialog" id="eventRegisterForm">
+        <h3 style="margin-top:0">تسجيل في الفعالية</h3>
+
+        <div class="chip" style="display:inline-block; margin:.3rem 0 .8rem">
+          <span>الفعالية:</span>
+          <strong id="dlgEventName" style="margin-inline: .4rem"></strong> |
+          <span id="dlgEventDate"></span>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:.8rem; margin:.6rem 0">
+          <div style="display:flex; flex-direction:column; gap:.3rem">
+            <label>الاسم الكامل</label>
+            <input id="regFullName" type="text" required placeholder="مثال: ناصر "
+              style="background:#09131e; color:#fff; border:1px solid var(--border); border-radius:12px; padding:.7rem .8rem">
+          </div>
+          <div style="display:flex; flex-direction:column; gap:.3rem">
+            <label>البريد الإلكتروني</label>
+            <input id="regEmail" type="email" required placeholder="name@example.com"
+              style="background:#09131e; color:#fff; border:1px solid var(--border); border-radius:12px; padding:.7rem .8rem">
+          </div>
+          <div style="display:flex; flex-direction:column; gap:.3rem">
+            <label>الهاتف (اختياري)</label>
+            <input id="regPhone" type="tel" placeholder="05xxxxxxxx"
+              style="background:#09131e; color:#fff; border:1px solid var(--border); border-radius:12px; padding:.7rem .8rem">
+          </div>
+          <div style="display:flex; flex-direction:column; gap:.3rem">
+            <label>المدينة</label>
+            <input id="regCity" type="text" placeholder="مثال: دبي"
+              style="background:#09131e; color:#fff; border:1px solid var(--border); border-radius:12px; padding:.7rem .8rem">
+          </div>
+          <div style="grid-column:1/-1; display:flex; align-items:center; gap:.5rem; margin-top:.2rem">
+            <input id="regAgree" type="checkbox" required>
+            <label for="regAgree">أوافق على سياسة الخصوصية وتعليمات السلامة</label>
+          </div>
+        </div>
+
+        <menu style="display:flex; justify-content:flex-end; gap:.6rem; margin-top:.6rem">
+          <button value="cancel" class="btn btn--ghost">إلغاء</button>
+          <button id="regSubmitBtn" class="btn btn--primary">تأكيد التسجيل</button>
+        </menu>
+
+        <p id="regResult" hidden class="chip" style="display:inline-block; margin-top:.6rem"></p>
+      </form>
+    </dialog>
+
+    <!-- سكربت بسيط لإدارة النافذة (داخل نفس القسم) -->
+    <script>
+      (function(){
+        const section = document.getElementById('events');
+        const dialog = section.querySelector('#eventRegisterDialog');
+        const form = section.querySelector('#eventRegisterForm');
+        const btns = section.querySelectorAll('.js-register');
+
+        const nameEl = section.querySelector('#dlgEventName');
+        const dateEl = section.querySelector('#dlgEventDate');
+        const resEl  = section.querySelector('#regResult');
+
+        const fullName = section.querySelector('#regFullName');
+        const email    = section.querySelector('#regEmail');
+        const phone    = section.querySelector('#regPhone');
+        const city     = section.querySelector('#regCity');
+        const agree    = section.querySelector('#regAgree');
+
+        // فتح النافذة مع تمرير اسم/تاريخ الفعالية
+        btns.forEach(b=>{
+          b.addEventListener('click', ()=>{
+            nameEl.textContent = b.dataset.event || '';
+            dateEl.textContent = b.dataset.date  || '';
+            resEl.hidden = true;
+            form.reset();
+            if (typeof dialog.showModal === 'function') dialog.showModal();
+            else alert('المتصفح لا يدعم الحوارات المنبثقة');
+          });
+        });
+
+        // تأكيد التسجيل (Mock محلي)
+        form.addEventListener('submit', (e)=>{
+          e.preventDefault();
+          if(!fullName.value.trim() || !email.value.trim() || !agree.checked){
+            alert('رجاءً أدخل الاسم والبريد ووافق على الشروط.');
+            return;
+          }
+          const ticket = 'EV-' + Math.floor(Math.random()*1e6).toString().padStart(6,'0');
+          resEl.textContent = `تم تسجيلك بنجاح! رقم تأكيدك: ${ticket}`;
+          resEl.hidden = false;
+
+          // إغلاق بعد ثانيتين
+          setTimeout(()=>{ dialog.close(); }, 1500);
+        });
+      })();
+    </script>
+  </section>
+
+  
+  </section>
+  <!-- قصص تأثير -->
+  <section id="impact" class="section">
+    <div class="container panel">
+      <div class="section__head">
+        <span class="eyebrow">نتائج</span>
+        <h2 class="section__title">قصص تأثير قصيرة</h2>
+      </div>
+
+      <div class="grid-3">
+        <!-- قصة 1 -->
+        <div class="panel" style="background:var(--panel)">
+          <img src="img1.png" alt="طلاب صف رابع في الشارقة أثناء نشاط توعوي عن صيد الهامور"
+               loading="lazy" decoding="async"
+               style="width:100%; height:180px; object-fit:cover; border-radius:12px; border:1px solid var(--border); margin-bottom:.7rem;">
+          <strong>صف رابع – الشارقة</strong>
+          <p class="section__desc" style="margin-top:.4rem">
+            قدّم الفريق نشاط بطاقات يشرح ببساطة <strong>لماذا لا نشتري الأسماك الصغيرة</strong>. بعد النشاط فهم أغلب الطلبة الفكرة،
+            وبدأوا يشرحونها لأهلهم في البيت.
+          </p>
+        </div>
+
+        <!-- قصة 2 -->
+        <div class="panel" style="background:var(--panel)">
+          <img src="img2.png" alt="مطعم محلي في دبي يضع علامة الاختيار المستدام في القائمة"
+               loading="lazy" decoding="async"
+               style="width:100%; height:180px; object-fit:cover; border-radius:12px; border:1px solid var(--border); margin-bottom:.7rem;">
+          <strong>مطعم محلي – دبي</strong>
+          <p class="section__desc" style="margin-top:.4rem">
+            استبدل المطعم صغار الهامور ببدائل مستدامة، ووضع أيقونة <strong>اختيار مستدام</strong> في القائمة.
+            النتيجة: رضا الزبائن وارتفاع الطلب على الخيارات المسؤولة.
+          </p>
+        </div>
+
+        <!-- قصة 3 -->
+        <div class="panel" style="background:var(--panel)">
+          <img src="img3.png" alt="نادي غوص في رأس الخيمة يشارك صور الحياة البحرية مع نصائح للسياح"
+               loading="lazy" decoding="async"
+               style="width:100%; height:180px; object-fit:cover; border-radius:12px; border:1px solid var(--border); margin-bottom:.7rem;">
+          <strong>نادي غوص – رأس الخيمة</strong>
+          <p class="section__desc" style="margin-top:.4rem">
+            شارك النادي صور الحياة البحرية ونصائح بسيطة عن احترام الشعاب والابتعاد عن مناطق التكاثر.
+            هذا شجّع الزوار على المشاركة في <strong>تنظيف الشواطئ</strong> وحماية الموائل.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- أسئلة شائعة -->
+  <section id="faq" class="section">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">توضيحات</span>
+        <h2 class="section__title">الأسئلة الشائعة</h2>
+      </div>
+      <details open><summary>هل يعني ذلك التوقف عن أكل الهامور؟</summary><p>لا. الفكرة هي <strong>الاختيار المسؤول</strong>: احترام الحجم الأدنى، تجنّب الصغار ومواسم المنع، ودعم بدائل مستدامة عند الحاجة.</p></details>
+      <details><summary>كيف أميّز صغار الهامور في السوق؟</summary><p>اطلب بيان الحجم والمصدر من البائع. إن لم يتوافر، اختَر بديلًا مستدامًا.</p></details>
+      <details><summary>أنا مطعم، ماذا أفعل؟</summary><p>طبّق دليلنا: مورّدون ملتزمون، أيقونة «اختيار مستدام» في القائمة، وإعلان الالتزام لعملائك.</p></details>
+    </div>
+  </section>
+
+  <!-- تواصل -->
+  <section id="contact" class="section">
+    <div class="container grid-2">
+      <div class="panel">
+        <div class="section__head">
+          <span class="eyebrow">تواصل</span>
+          <h2 class="section__title">راسل فريق الحملة</h2>
+          <p class="section__desc">للانضمام كشريك/مدرسة/مطعم أو لاقتراح فعالية.</p>
+        </div>
+        <ul class="list">
+          <li>البريد: hamourna@example.com</li>
+          <li>إنستغرام: @hamourna_campus</li>
+          <li>هاشتاغ: #أنقذوا_الهامور</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <strong>اشترك في النشرة</strong>
+        <div class="newsletter__row" style="margin-top:.6rem">
+          <input id="newsEmail" type="email" placeholder="بريدك الإلكتروني" required />
+          <button class="btn btn--primary" id="newsBtn">اشتراك</button>
+        </div>
+        <small id="newsOk" hidden class="chip" style="display:inline-block; margin-top:.6rem">شكرًا لانضمامك!</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- تذييل -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <div class="chips" style="margin-bottom:.5rem"><span class="chip">هامورنا</span><span class="chip">#أنقذوا_الهامور</span></div>
+        <p style="color:var(--muted)">صفحة منظمة: أقسام واضحة، تنقّل مريح، ومحتوى محلي يهم الإمارات.</p>
+      </div>
+      <div>
+        <strong>روابط سريعة</strong>
+        <div class="chips" style="margin-top:.5rem">
+          <a class="chip" href="#overview">نظرة عامة</a>
+          <a class="chip" href="#policy">السياسات</a>
+          <a class="chip" href="#initiatives">المبادرات</a>
+          <a class="chip" href="#events">الفعاليات</a>
+        </div>
+      </div>
+      <div>
+        <strong>الدعم</strong>
+        <div class="chips" style="margin-top:.5rem">
+          <a class="chip" href="#faq">الأسئلة</a>
+          <a class="chip" href="#contact">تواصل</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- زر أعلى -->
+  <a href="#overview" class="btn btn--primary to-top" id="toTop" aria-label="العودة للأعلى">⬆</a>
+
+  <!-- حوار بسيط للفيديو/الاختبار -->
+  <dialog id="videoDlg" style="border:1px solid var(--border); border-radius:16px; padding:1rem; background:#0f1a2b; color:#fff; width:min(560px,92vw)">
+    <form method="dialog">
+      <h3>اختبار معرفتك (5 أسئلة)</h3>
+      <div><label>1) شراء صغار الهامور يؤثر على المخزون؟</label><div><input type="radio" name="q1" value="نعم"> نعم <input type="radio" name="q1" value="لا"> لا</div></div>
+      <div><label>2) الالتزام بالحجم الأدنى يساعد الاستدامة؟</label><div><input type="radio" name="q2" value="نعم"> نعم <input type="radio" name="q2" value="لا"> لا</div></div>
+      <div><label>3) للمطاعم دور مؤثر في توجيه السوق؟</label><div><input type="radio" name="q3" value="نعم"> نعم <input type="radio" name="q3" value="لا"> لا</div></div>
+      <div><label>4) نشر الوسوم لا يُحدث فرقًا؟</label><div><input type="radio" name="q4" value="صحيح"> صحيح <input type="radio" name="q4" value="خطأ"> خطأ</div></div>
+      <div><label>5) الفعاليات المجتمعية تعزّز الوعي؟</label><div><input type="radio" name="q5" value="نعم"> نعم <input type="radio" name="q5" value="لا"> لا</div></div>
+      <menu style="display:flex; justify-content:flex-end; gap:.6rem; margin-top:.6rem">
+        <button value="cancel" class="btn btn--ghost">إغلاق</button>
+        <button id="quizSubmit" class="btn btn--primary">تحقق</button>
+      </menu>
+      <p id="quizResult" hidden style="font-weight:800"></p>
+    </form>
+  </dialog>
+
+  <script>
+    // قائمة الجوال
+    const menuBtn=document.getElementById('menuBtn');
+    const mobileMenu=document.getElementById('mobileMenu');
+    menuBtn?.addEventListener('click',()=>{
+      const isHidden=mobileMenu.hasAttribute('hidden');
+      if(isHidden) mobileMenu.removeAttribute('hidden'); else mobileMenu.setAttribute('hidden','');
+      mobileMenu.style.display=isHidden?'flex':'none';
+    });
+
+    // عدادات: تعمل عند الظهور فقط
+    const counters=document.querySelectorAll('.stat__num');
+    const runCounter=(el)=>{
+      const target=+el.getAttribute('data-target'); const start=0, duration=800, t0=performance.now();
+      const step=(now)=>{ const p=Math.min(1,(now-t0)/duration); const val=Math.floor(start+(target-start)*p);
+        el.textContent=val.toLocaleString('ar-EG'); if(p<1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    };
+    const obs=new IntersectionObserver((entries,o)=>{ entries.forEach(e=>{ if(e.isIntersecting){ runCounter(e.target); o.unobserve(e.target);} }); },{threshold:.3});
+    counters.forEach(c=>obs.observe(c));
+
+    // Scroll-Spy لتفعيل رابط القسم الحالي
+    const sections=['overview','uae-why','policy','initiatives','pledge','events','faq','contact'];
+    const nav=document.getElementById('mainNav');
+    const links=[...nav.querySelectorAll('a')];
+    const spy=new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          const id=entry.target.id;
+          links.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+id));
+        }
+      });
+    },{threshold:.5});
+    sections.forEach(id=>{ const el=document.getElementById(id); if(el) spy.observe(el); });
+
+    // زر أعلى
+    const toTop=document.getElementById('toTop');
+    const toggleTop=()=>{ if(window.scrollY>600) toTop.classList.add('show'); else toTop.classList.remove('show'); };
+    window.addEventListener('scroll',toggleTop); toggleTop();
+
+    // نموذج التعهّد
+    const pledgeForm=document.getElementById('pledgeForm');
+    const pledgeSuccess=document.getElementById('pledgeSuccess');
+    const pledgeId=document.getElementById('pledgeId');
+    pledgeForm?.addEventListener('submit',(e)=>{
+      e.preventDefault();
+      const d=new FormData(pledgeForm);
+      const name=(d.get('fullName')||'').toString().trim();
+      const email=(d.get('email')||'').toString().trim();
+      const agree=document.getElementById('agree');
+      if(!name||!email||!agree.checked){ alert('رجاءً أدخل الاسم والبريد ووافق على السياسة.'); return; }
+      const id='HMR-'+Math.floor(Math.random()*1e6).toString().padStart(6,'0');
+      pledgeId.textContent=id; pledgeSuccess.hidden=false; pledgeForm.reset();
+      const n=document.querySelector('.stats .stat:nth-child(2) .stat__num');
+      if(n){ const v=parseInt(n.textContent.replace(/\D/g,''))||0; n.textContent=(v+1).toLocaleString('ar-EG'); }
+    });
+
+    // نشرة بريدية
+    const newsBtn=document.getElementById('newsBtn');
+    const newsOk=document.getElementById('newsOk');
+    newsBtn?.addEventListener('click',(e)=>{
+      e.preventDefault();
+      const emailInput=document.getElementById('newsEmail');
+      if(!emailInput.value.trim()) return;
+      newsOk.hidden=false; emailInput.value='';
+    });
+
+    // فيديو/اختبار
+    const openVideo=document.getElementById('openVideo');
+    const videoDlg=document.getElementById('videoDlg');
+    const quizSubmit=document.getElementById('quizSubmit');
+    const quizResult=document.getElementById('quizResult');
+    openVideo?.addEventListener('click',()=>{ if(typeof videoDlg.showModal==='function') videoDlg.showModal(); else alert('المتصفح لا يدعم dialog.'); });
+    quizSubmit?.addEventListener('click',(e)=>{
+      e.preventDefault();
+      const A={q1:'نعم',q2:'نعم',q3:'نعم',q4:'خطأ',q5:'نعم'}; let score=0;
+      Object.keys(A).forEach(q=>{ const v=document.querySelector(`input[name="${q}"]:checked`)?.value; if(v===A[q]) score++; });
+      quizResult.textContent=`نتيجتك: ${score}/5 — ${score===5?'وعي ممتاز!':score>=3?'جيد، واصل التعلّم.':'بحاجة إلى مزيد من الوعي.'}`;
+      quizResult.hidden=false;
+    });
+  </script>
+  <!-- ==========================
+     شات بوت هامورنا
+     ========================== -->
+<button id="chatbot-btn">💬</button>
+
+<div id="chatbot-window">
+  <div id="chatbot-header">مساعد هامورنا</div>
+
+  <div id="chatbot-messages"></div>
+
+  <div id="chatbot-quick">
+    <div class="quick-btn" data-q="لماذا نحمي الهامور؟">لماذا نحمي الهامور؟</div>
+    <div class="quick-btn" data-q="ما هي بدائل الهامور؟">بدائل الهامور</div>
+    <div class="quick-btn" data-q="كيف أشارك بالحملة؟">المشاركة</div>
+    <div class="quick-btn" data-q="متى مواسم المنع؟">مواسم المنع</div>
+    <div class="quick-btn" data-q="دور المطاعم؟">دور المطاعم</div>
+  </div>
+
+  <div id="chatbot-input-area">
+    <input id="chatbot-input" type="text" placeholder="اكتب سؤالك...">
+    <button id="chatbot-send">إرسال</button>
+  </div>
+</div>
+
+<script>
+const botBtn=document.getElementById("chatbot-btn");
+const botWin=document.getElementById("chatbot-window");
+const botMessages=document.getElementById("chatbot-messages");
+const botInput=document.getElementById("chatbot-input");
+const botSend=document.getElementById("chatbot-send");
+const quickBtns=document.querySelectorAll(".quick-btn");
+
+const botData={
+  "لماذا نحمي الهامور؟":"الهامور بطيء النمو ويتأثر بسرعة بالصيد الجائر. الحفاظ عليه يحمي البيئة ويحافظ على توازن الشعاب المرجانية.",
+  "ما هي بدائل الهامور؟":"أفضل البدائل المستدامة هي: السيباس المستزرع، الشعري، السالمون من مصادر مسؤولة.",
+  "كيف أشارك بالحملة؟":"يمكنك توقيع التعهّد، المشاركة في فعاليات التنظيف، أو نشر التوعية على السوشيال ميديا.",
+  "متى مواسم المنع؟":"عادةً بين فبراير وأبريل — قد تختلف حسب كل إمارة.",
+  "دور المطاعم؟":"المطاعم قادرة على تغيير السوق عبر: الالتزام بالحجم الأدنى، توفير بدائل مستدامة، ووضع علامة 'اختيار مسؤول'."
+};
+
+function addMsg(t,who){
+  const d=document.createElement("div");
+  d.className="chat-msg "+who;
+  d.textContent=t;
+  botMessages.appendChild(d);
+  botMessages.scrollTop=botMessages.scrollHeight;
+}
+
+function botReply(q){
+  let r=botData[q] || "لم أفهم سؤالك. جرّب أحد الأسئلة الجاهزة أعلى الدردشة.";
+  setTimeout(()=>addMsg(r,"bot"),400);
+}
+
+botBtn.onclick=()=>{ 
+  botWin.style.display=botWin.style.display==="flex"?"none":"flex";
+};
+
+botSend.onclick=()=>{
+  const t=botInput.value.trim();
+  if(!t) return;
+  addMsg(t,"user");
+  botInput.value="";
+  botReply(t);
+};
+
+quickBtns.forEach(btn=>{
+  btn.onclick=()=>{
+    const q=btn.dataset.q;
+    addMsg(q,"user");
+    botReply(q);
+  };
+});
+</script>
+
+</body>
+</html>

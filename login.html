@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>تسجيل الدخول | هامورنا</title>
+
+<style>
+:root {
+  --bg:#0a1220;
+  --card:rgba(255,255,255,0.08);
+  --border:rgba(255,255,255,0.18);
+  --brand:#12c9bb;
+  --brand2:#7be0d9;
+  --text:#eaf3fa;
+  --muted:#a9bed0;
+}
+
+body {
+  margin:0;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:"Segoe UI";
+  background: #0b1320;
+  color:var(--text);
+  padding:20px;
+}
+
+.panel{
+  width:100%;
+  max-width:380px;
+  padding:1.8rem;
+  border-radius:20px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px);
+  border:1px solid var(--border);
+  box-shadow:0 6px 18px rgba(0,0,0,0.45);
+}
+
+h2{
+  text-align:center;
+  font-size:1.6rem;
+  font-weight:900;
+  background:linear-gradient(135deg,var(--brand),var(--brand2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  margin-bottom:1rem;
+}
+
+label{
+  font-size:.95rem;
+  margin-bottom:.3rem;
+  display:block;
+}
+
+input{
+  width:100%;
+  padding:.85rem;
+  border-radius:12px;
+  background:rgba(0,0,0,0.35);
+  border:1px solid rgba(255,255,255,0.18);
+  color:#fff;
+  font-size:.95rem;
+  margin-bottom:1rem;
+}
+
+input:focus{
+  outline:none;
+  border-color:var(--brand2);
+  box-shadow:0 0 10px rgba(18,201,187,0.45);
+}
+
+.btn{
+  width:100%;
+  padding:.9rem;
+  border:none;
+  margin-top:.3rem;
+  border-radius:999px;
+  background:linear-gradient(135deg,var(--brand),var(--brand2));
+  color:#000;
+  font-weight:800;
+  font-size:1rem;
+  cursor:pointer;
+}
+
+p{
+  text-align:center;
+  margin-top:1rem;
+  font-size:.92rem;
+}
+
+a{
+  color:var(--brand2);
+  text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="panel">
+<h2>تسجيل الدخول</h2>
+
+<label>البريد الإلكتروني</label>
+<input type="email" id="loginEmail" placeholder="name@example.com">
+
+<label>كلمة المرور</label>
+<input type="password" id="loginPass" placeholder="••••••••">
+
+<button class="btn" id="loginBtn">تسجيل الدخول</button>
+
+<p>ليس لديك حساب؟ <a href="signup.html">إنشاء حساب</a></p>
+</div>
+
+<script>
+document.getElementById("loginBtn").onclick = function(){
+  const email = loginEmail.value.trim();
+  const pass = loginPass.value.trim();
+
+  if(!email || !pass){
+    alert("أدخل البريد وكلمة المرور");
+    return;
+  }
+
+  window.location.href = "index.html";
+};
+</script>
+
+</body>
+</html>
